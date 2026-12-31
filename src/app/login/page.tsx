@@ -103,7 +103,13 @@ export default function LoginPage() {
       });
       if (error) throw error;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to start Google sign-in.");
+      const authMessage =
+        error instanceof Error ? error.message : "Unable to start Google sign-in.";
+      setMessage(
+        /unsupported provider|provider is not enabled/i.test(authMessage)
+          ? "Google sign-in is not enabled yet. Configure Google in Supabase Authentication, then try again."
+          : authMessage,
+      );
       setLoading(false);
     }
   }
