@@ -62,7 +62,7 @@ export default function ServicesPage() {
     <main className="min-h-screen bg-[#f7f8f5] text-[#17231d]">
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">K</span>Keja Finder</Link>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Keja</Link>
           <nav className="flex items-center gap-6 text-sm font-semibold"><Link href="/">Homes</Link><Link href="/services">Services</Link></nav>
         </div>
       </header>

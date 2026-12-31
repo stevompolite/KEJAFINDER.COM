@@ -92,7 +92,7 @@ export default function LoginPage() {
       <div className="hidden bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center md:block" />
       <div className="flex items-center justify-center px-6">
         <div className="w-full max-w-md">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">K</span>Keja Finder</Link>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Keja</Link>
           <h1 className="mt-10 text-4xl font-semibold">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
           <p className="mt-2 text-[#718078]">{mode === "signin" ? "Sign in to manage your rental journey." : "Join to save homes and make bookings."}</p>
           <form onSubmit={submit} className="mt-8 space-y-4">
@@ -115,7 +115,7 @@ export default function LoginPage() {
             <button disabled={loading} type="submit" className="w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Please wait..." : mode === "signin" ? "Sign in" : "Create account"}</button>
           </form>
           {message && <p className="mt-4 rounded-xl bg-white p-3 text-sm text-[#59685f]">{message}</p>}
-          <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="mt-5 w-full text-sm text-[#718078]">{mode === "signin" ? "New to Keja Finder? Create an account" : "Already have an account? Sign in"}</button>
+          <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="mt-5 w-full text-sm text-[#718078]">{mode === "signin" ? "New to Smart Keja? Create an account" : "Already have an account? Sign in"}</button>
         </div>
       </div>
     </main>

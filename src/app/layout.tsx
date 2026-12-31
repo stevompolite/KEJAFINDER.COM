@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Keja Finder — Find a rental",
+  title: "Smart Keja — Find a rental",
   description: "Verified rental homes for tenants, owners and property managers.",
 };
 

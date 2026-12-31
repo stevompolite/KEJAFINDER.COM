@@ -1,4 +1,4 @@
-# Keja Finder Rental Platform
+# Smart Keja Rental Platform
 
 A Next.js and Supabase rental marketplace for public property search, clients, owners, managers and administrators.
 

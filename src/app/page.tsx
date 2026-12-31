@@ -33,8 +33,8 @@ export default function Home() {
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-            <span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">K</span>
-            Keja Finder
+            <span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>
+            Smart Keja
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
             <Link href="/">Homes</Link><Link href="/services">Services</Link><Link href="/dashboard">My bookings</Link><Link href="/owner">Post</Link>
@@ -65,7 +65,6 @@ export default function Home() {
           )}
         </div>
       </section>
-
       <section className="mx-auto max-w-7xl px-6 py-10">
         <div className="mb-6 flex items-center justify-between">
           <div><h2 className="text-2xl font-semibold">Homes available</h2><p className="mt-1 text-sm text-[#718078]">{filteredListings.length} verified properties</p></div>
@@ -91,6 +90,11 @@ export default function Home() {
           <div className="rounded-2xl border border-[#dfe5de] bg-white p-10 text-center"><h3 className="font-semibold">No homes match these filters</h3><button type="button" onClick={() => { setLocation(""); setType("All"); setMaxRent("200000"); setBeds("0"); setBaths("0"); }} className="mt-4 rounded-xl bg-[#1d5638] px-5 py-2.5 text-sm font-semibold text-white">Clear filters</button></div>
         )}
       </section>
+      <footer className="border-t border-[#dde4dc] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
+          Published by Stephen Kiambuthi Chege
+        </div>
+      </footer>
     </main>
   );
 }

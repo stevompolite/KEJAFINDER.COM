@@ -46,7 +46,7 @@ export default function PropertyPage({ params }: { params: Promise<{ id: string 
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#17231d]">
-      <header className="border-b border-[#dde4dc] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"><Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">K</span>Keja Finder</Link><Link href="/login" className="rounded-full border px-5 py-2.5 text-sm font-semibold">Sign in</Link></div></header>
+      <header className="border-b border-[#dde4dc] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"><Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Keja</Link><Link href="/login" className="rounded-full border px-5 py-2.5 text-sm font-semibold">Sign in</Link></div></header>
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[1fr_380px]">
         <div>
           <div className="overflow-hidden rounded-3xl"><img className="h-[520px] w-full object-cover" src={property.image} alt={property.title} /></div>

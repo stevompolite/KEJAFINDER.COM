@@ -19,7 +19,7 @@ export default async function AdminPage() {
     <main className="min-h-screen bg-[#f4f6f3] text-[#17231d]">
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">K</span>Keja Finder Admin</Link>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>Smart Keja Admin</Link>
           <span className="flex items-center gap-2 rounded-full bg-[#edf4ed] px-3 py-1.5 text-xs font-bold text-[#1d5638]"><ShieldCheck size={14} /> Protected session</span>
         </div>
       </header>
