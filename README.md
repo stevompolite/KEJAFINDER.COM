@@ -24,17 +24,6 @@ Clients do not pay to create a booking. Daraja STK Push starts a server-side req
 
 Never expose `SUPABASE_SERVICE_ROLE_KEY` or M-Pesa secret credentials to browser code.
 
-## Google sign-in setup
-
-1. Create an OAuth 2.0 Web Client in Google Cloud Console.
-2. Add this authorized redirect URI:
-   `https://wqogjmknevmgqhiudzgh.supabase.co/auth/v1/callback`
-3. In Supabase, open **Authentication → Providers → Google**.
-4. Enable Google and enter the Google Client ID and Client Secret.
-5. In Supabase **Authentication → URL Configuration**, set:
-   - Site URL: `http://localhost:3000`
-   - Redirect URL: `http://localhost:3000/auth/callback`
-6. For production, replace local URLs with your deployed HTTPS domain.
 
 ## Security controls
 
