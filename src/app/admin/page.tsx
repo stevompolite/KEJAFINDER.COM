@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { Building2, ShieldCheck, Users, Wallet } from "lucide-react";
+import { connection } from "next/server";
 
 export const instant = false;
 
 export default async function AdminPage() {
+  await connection();
   const { supabase } = await requireRole(["admin"]);
 
   const [{ count: properties }, { count: bookings }, { count: users }, { data: audit }] =
