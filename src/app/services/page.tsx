@@ -37,7 +37,7 @@ export default function ServicesPage() {
       .eq("status", "published")
       .then(({ data }) => {
         if (data) {
-          setPostedServices(data.map((service: any) => ({
+          setPostedServices(data.map((service) => ({
             id: service.id,
             name: service.name,
             category: service.category,
@@ -53,10 +53,10 @@ export default function ServicesPage() {
       });
   }, []);
 
-  const filtered = useMemo(() => [...postedServices, ...services].filter((service: any) =>
+  const filtered = useMemo(() => [...postedServices, ...services].filter((service) =>
     (category === "All" || service.category === category) &&
     `${service.name} ${service.area} ${service.description}`.toLowerCase().includes(query.toLowerCase()),
-  ), [query, category]);
+  ), [postedServices, query, category]);
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#17231d]">
@@ -83,7 +83,7 @@ export default function ServicesPage() {
               )}
               {service.videos?.length > 0 && (
                 <div className="grid gap-2 px-5 pt-5 sm:grid-cols-2">
-                  {service.videos.map((video: string) => (
+                  {service.videos.map((video) => (
                     <video key={video} src={video} controls preload="metadata" className="h-40 w-full rounded-xl object-cover" />
                   ))}
                 </div>

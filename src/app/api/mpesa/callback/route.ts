@@ -1,10 +1,49 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+type CallbackMetadataItem = { Name?: string; Value?: string | number };
+type CallbackPayload = {
+  Body?: {
+    stkCallback?: {
+      CheckoutRequestID?: string;
+      ResultCode?: number;
+      ResultDesc?: string;
+      CallbackMetadata?: { Item?: CallbackMetadataItem[] };
+    };
+  };
+};
+type PropertyPayload = {
+  id: string;
+  title: string;
+  description: string;
+  address: string;
+  county: string;
+  monthly_rent: number;
+  deposit: number;
+  beds: number;
+  baths: number;
+  images: string[];
+  videos: string[];
+};
+type ServicePayload = {
+  name: string;
+  category: "Moving" | "Cleaning";
+  area: string;
+  phone: string;
+  price: string;
+  description: string;
+  images: string[];
+  videos: string[];
+};
+type PaymentRequestPayload = {
+  property?: PropertyPayload;
+  service?: ServicePayload;
+};
+
 export async function POST(request: Request) {
-  let payload: any;
+  let payload: CallbackPayload;
   try {
-    payload = await request.json();
+    payload = await request.json() as CallbackPayload;
   } catch {
     return NextResponse.json({ ResultCode: 1, ResultDesc: "Invalid JSON" });
   }
@@ -56,8 +95,8 @@ export async function POST(request: Request) {
   const metadata = Array.isArray(body.CallbackMetadata?.Item)
     ? body.CallbackMetadata.Item
     : [];
-  const receipt = metadata.find((item: any) => item.Name === "MpesaReceiptNumber")?.Value;
-  const paidAmount = Number(metadata.find((item: any) => item.Name === "Amount")?.Value ?? 0);
+  const receipt = metadata.find((item) => item.Name === "MpesaReceiptNumber")?.Value;
+  const paidAmount = Number(metadata.find((item) => item.Name === "Amount")?.Value ?? 0);
 
   if (!receipt || paidAmount !== Number(requestRow.amount)) {
     await admin
@@ -74,7 +113,8 @@ export async function POST(request: Request) {
   }
 
   if (requestRow.property_id === "POSTING") {
-    const property = (requestRow.callback_payload as any)?.property;
+    const paymentPayload = requestRow.callback_payload as PaymentRequestPayload | null;
+    const property = paymentPayload?.property;
     if (!property?.id) {
       await admin.from("mpesa_requests").update({
         status: "FAILED",
@@ -108,7 +148,8 @@ export async function POST(request: Request) {
   }
 
   if (requestRow.property_id?.startsWith("SERVICE-")) {
-    const service = (requestRow.callback_payload as any)?.service;
+    const paymentPayload = requestRow.callback_payload as PaymentRequestPayload | null;
+    const service = paymentPayload?.service;
     if (!service?.name || !["Moving", "Cleaning"].includes(service.category)) {
       await admin.from("mpesa_requests").update({
         status: "FAILED",

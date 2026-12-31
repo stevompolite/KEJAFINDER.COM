@@ -4,11 +4,6 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Bath, BedDouble, MapPin, Search, SlidersHorizontal } from "lucide-react";
 
-const serviceListings = [
-  { id: "1", name: "SwiftMove Kenya", category: "Moving", area: "Nairobi", price: "From KSh 3,500", image: "https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1000&q=85" },
-  { id: "2", name: "Sparkle Home Cleaning", category: "Cleaning", area: "Nairobi & Kiambu", price: "From KSh 1,500", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85" },
-];
-
 const listings = [
   { id: "1", title: "The Grove Apartments", area: "Westlands, Nairobi", beds: 2, baths: 2, rent: 65000, type: "Apartment", image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85" },
   { id: "2", title: "Karen Garden Villa", area: "Karen, Nairobi", beds: 4, baths: 3, rent: 180000, type: "Villa", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" },
