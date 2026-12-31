@@ -87,6 +87,27 @@ export default function LoginPage() {
     }
   }
 
+  async function signInWithGoogle() {
+    setLoading(true);
+    setMessage("");
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: {
+            prompt: "select_account",
+          },
+        },
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to start Google sign-in.");
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="grid min-h-screen bg-[#f7f8f5] md:grid-cols-2">
       <div className="hidden bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85')] bg-cover bg-center md:block" />
@@ -95,6 +116,11 @@ export default function LoginPage() {
           <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Keja</Link>
           <h1 className="mt-10 text-4xl font-semibold">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
           <p className="mt-2 text-[#718078]">{mode === "signin" ? "Sign in to manage your rental journey." : "Join to save homes and make bookings."}</p>
+          <button type="button" onClick={signInWithGoogle} disabled={loading} className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-[#ccd6cf] bg-white px-5 py-3.5 font-semibold text-[#34443b] disabled:opacity-60">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.88 2.69-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.81.54-1.84.86-3.05.86-2.35 0-4.34-1.59-5.05-3.72H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.95 10.7A5.41 5.41 0 0 1 3.66 9c0-.59.1-1.16.29-1.7V4.97H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.03l2.99-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .96 4.97L3.95 7.3C4.66 5.17 6.65 3.58 9 3.58z"/></svg>
+            Continue with Google
+          </button>
+          <div className="my-5 flex items-center gap-3 text-xs text-[#8a9a90]"><span className="h-px flex-1 bg-[#dde4dc]" />or continue with email<span className="h-px flex-1 bg-[#dde4dc]" /></div>
           <form onSubmit={submit} className="mt-8 space-y-4">
             {mode === "signup" && <label className="block text-sm font-semibold">Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required className="mt-2 w-full rounded-xl border border-[#ccd6cf] bg-white px-4 py-3 outline-none focus:border-[#1d5638]" placeholder="Jane Doe" /></label>}
             <label className="block text-sm font-semibold">Email<input value={email} onChange={(event) => setEmail(event.target.value)} type="email" required className="mt-2 w-full rounded-xl border border-[#ccd6cf] bg-white px-4 py-3 outline-none focus:border-[#1d5638]" placeholder="you@example.com" /></label>
