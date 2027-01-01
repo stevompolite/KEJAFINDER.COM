@@ -15,6 +15,18 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "lifestyle", "utilities"],
     icons: [
       {
+        src: "/smart-rent-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/smart-rent-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
         src: "/smart-rent-icon.svg",
         sizes: "any",
         type: "image/svg+xml",

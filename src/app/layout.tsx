@@ -16,6 +16,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kejafinder-com-5c9b.vercel.app"),
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/smart-rent-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/smart-rent-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/smart-rent-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
