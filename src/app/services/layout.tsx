@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Moving and cleaning services",
+  title: "Moving & Cleaning Services Across Kenya",
   description:
-    "Find moving companies and cleaning services serving homes and apartments across Kenya.",
+    "Discover trusted moving and cleaning service providers across Kenya. Compare coverage areas, services and contact details to get reliable support for your home or rental.",
   alternates: {
     canonical: "/services",
   },

@@ -15,17 +15,22 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kejafinder-com-5c9b.vercel.app"),
   title: {
-    default: "Smart Rent — Find a rental in Kenya",
+    default: "Smart Rent Kenya | Houses, Apartments & Rentals",
     template: "%s | Smart Rent",
   },
   description:
-    "Search verified rental homes, apartments and houses for rent in Kenya. Browse properties and moving or cleaning services on Smart Rent.",
+    "Smart Rent is Kenya's trusted countrywide rental marketplace for houses, apartments, villas and homes to rent across all 47 counties. Browse verified properties and connect with trusted moving and cleaning service providers.",
   keywords: [
     "houses for rent in Kenya",
     "apartments for rent Nairobi",
     "rental homes Kenya",
-    "property for rent",
+    "property for rent in Kenya",
+    "houses to let Kenya",
+    "rentals across Kenya",
+    "moving services Kenya",
+    "cleaning services Kenya",
     "Smart Rent",
+    "Smart Rent Kenya",
   ],
   alternates: {
     canonical: "/",
@@ -35,15 +40,15 @@ export const metadata: Metadata = {
     locale: "en_KE",
     url: "/",
     siteName: "Smart Rent",
-    title: "Smart Rent — Find a rental in Kenya",
+    title: "Smart Rent Kenya | Houses, Apartments & Rentals",
     description:
-      "Discover verified rental homes and apartments across Kenya.",
+      "Find houses, apartments and rental homes across Kenya's 47 counties. Compare verified listings and trusted moving or cleaning services.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smart Rent — Find a rental in Kenya",
+    title: "Smart Rent Kenya | Houses, Apartments & Rentals",
     description:
-      "Discover verified rental homes and apartments across Kenya.",
+      "Find houses, apartments and rental homes across Kenya's 47 counties. Compare verified listings and trusted moving or cleaning services.",
   },
   robots: {
     index: true,
