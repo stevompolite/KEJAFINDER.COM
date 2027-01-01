@@ -15,29 +15,36 @@ export default function AdminProfilePage() {
 
   useEffect(() => {
     async function loadProfile() {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        setMessage("Sign in to manage the admin profile.");
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) {
+          setMessage("Sign in to manage the admin profile.");
+          setLoading(false);
+          return;
+        }
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("full_name,phone,avatar_url,role")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (profile?.role !== "admin") {
+          setMessage("Administrator access required.");
+          setLoading(false);
+          return;
+        }
+        setFullName(profile.full_name ?? "");
+        setPhone(profile.phone ?? "");
+        setAvatarUrl(profile.avatar_url || "/admin-profile.png");
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Profile details could not be loaded.");
+      } finally {
         setLoading(false);
-        return;
       }
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("full_name,phone,avatar_url,role")
-        .eq("id", user.id)
-        .maybeSingle();
-      if (profile?.role !== "admin") {
-        setMessage("Administrator access required.");
-        setLoading(false);
-        return;
-      }
-      setFullName(profile.full_name ?? "");
-      setPhone(profile.phone ?? "");
-      setAvatarUrl(profile.avatar_url || "/admin-profile.png");
-      setLoading(false);
     }
     loadProfile();
+    const fallback = window.setTimeout(() => setLoading(false), 3000);
+    return () => window.clearTimeout(fallback);
   }, []);
 
   async function uploadPhoto(file: File) {
@@ -99,9 +106,9 @@ export default function AdminProfilePage() {
         <Link href="/admin" className="flex items-center gap-2 text-sm font-semibold text-[#1d5638]"><ArrowLeft size={16} /> Back to owner dashboard</Link>
         <section className="mt-5 rounded-3xl border border-[#dde4dc] bg-white p-6 md:p-8">
           <h1 className="text-3xl font-semibold">Admin profile</h1>
-          {loading ? (
-            <div className="mt-8 flex items-center gap-2 text-[#718078]"><LoaderCircle className="animate-spin" size={18} /> Loading profile...</div>
-          ) : (
+          {loading && (
+            <div className="mt-5 flex items-center gap-2 text-sm text-[#718078]"><LoaderCircle className="animate-spin" size={16} /> Loading profile details...</div>
+          )}
             <form onSubmit={saveProfile} className="mt-8">
               <div className="flex flex-col items-center gap-5 sm:flex-row">
                 {avatarUrl ? (
@@ -109,9 +116,9 @@ export default function AdminProfilePage() {
                 ) : (
                   <div className="grid size-32 place-items-center rounded-full bg-[#edf4ed] text-[#1d5638]"><UserCircle size={70} /></div>
                 )}
-                <label className="cursor-pointer rounded-xl border border-[#ccd6cf] px-5 py-3 text-sm font-semibold">
-                  <span className="flex items-center gap-2"><Camera size={17} /> Change profile photo</span>
-                  <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => event.target.files?.[0] && uploadPhoto(event.target.files[0])} />
+                <label className="rounded-xl border border-[#ccd6cf] px-5 py-3 text-sm font-semibold">
+                  <span className="flex items-center gap-2"><Camera size={17} /> Choose profile photo</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" className="mt-3 block w-full text-sm" onChange={(event) => event.target.files?.[0] && uploadPhoto(event.target.files[0])} />
                 </label>
               </div>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -119,9 +126,11 @@ export default function AdminProfilePage() {
                 <label className="text-sm font-semibold">Phone number<input value={phone} onChange={(event) => setPhone(event.target.value)} className="mt-2 w-full rounded-xl border border-[#ccd6cf] px-4 py-3" /></label>
               </div>
               {message && <p className="mt-5 rounded-xl bg-[#edf4ed] p-4 text-sm font-semibold text-[#31533e]" role="status">{message}</p>}
-              <button disabled={saving} type="submit" className="mt-6 flex items-center gap-2 rounded-xl bg-[#1d5638] px-5 py-3 font-semibold text-white disabled:opacity-60"><Save size={17} /> Save profile</button>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button disabled={saving} type="submit" className="flex items-center gap-2 rounded-xl bg-[#1d5638] px-5 py-3 font-semibold text-white disabled:opacity-60"><Save size={17} /> Save profile</button>
+                <Link href="/admin" className="rounded-xl border border-[#ccd6cf] px-5 py-3 text-sm font-semibold">Continue to owner dashboard</Link>
+              </div>
             </form>
-          )}
         </section>
       </div>
     </main>
