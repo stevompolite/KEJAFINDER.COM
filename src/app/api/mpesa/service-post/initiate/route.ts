@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { formatPhone, formatTimestamp, getMpesaAccessToken } from "@/lib/mpesa";
+import { getPostingFeePaidCount } from "@/lib/posting-fee";
 
 export async function POST(request: Request) {
   const supabase = await createServerClient();
@@ -27,9 +28,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Complete all service details" }, { status: 400 });
   }
 
-  const amount = service.category === "Cleaning" ? 150 : 250;
-
   try {
+    const { count, error: countError } = await supabase
+      .from("mpesa_requests")
+      .select("*", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .eq("status", "PAID");
+    if (countError) throw countError;
+    const amount = getPostingFeePaidCount(count ?? 0);
+
     const { accessToken, baseUrl } = await getMpesaAccessToken();
     const shortcode = process.env.MPESA_SHORTCODE;
     const passkey = process.env.MPESA_PASSKEY;

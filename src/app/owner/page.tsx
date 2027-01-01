@@ -10,6 +10,7 @@ export default function OwnerPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
+  const [postingFee, setPostingFee] = useState(50);
   const [previews, setPreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
   const [showServiceForm, setShowServiceForm] = useState(false);
   const [servicePreviews, setServicePreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
@@ -42,6 +43,14 @@ export default function OwnerPage() {
         .eq("id", user.id)
         .maybeSingle();
       setIsAdmin(profile?.role === "admin");
+      if (profile?.role !== "admin") {
+        const { count } = await supabase
+          .from("mpesa_requests")
+          .select("*", { count: "exact", head: true })
+          .eq("user_id", user.id)
+          .eq("status", "PAID");
+        setPostingFee(50 + (count ?? 0) * 100);
+      }
     }
     loadRole();
   }, []);
@@ -127,7 +136,7 @@ export default function OwnerPage() {
       }
 
       const phone = window.prompt(
-        `Enter M-Pesa phone number for the KSh ${serviceForm.category === "Cleaning" ? 150 : 250} ${serviceForm.category.toLowerCase()} posting fee:`,
+        `Enter M-Pesa phone number for the KSh ${postingFee} posting fee:`,
       );
       if (!phone) throw new Error("M-Pesa phone number is required.");
 
@@ -140,7 +149,7 @@ export default function OwnerPage() {
       if (!response.ok) throw new Error(payment.error || "Service posting fee payment could not be started.");
 
       setMessage(
-        `Check M-Pesa and approve the KSh ${serviceForm.category === "Cleaning" ? 150 : 250} ${serviceForm.category.toLowerCase()} posting fee. The service will be submitted after payment.`,
+        `Check M-Pesa and approve the KSh ${postingFee} posting fee. The service will be submitted after payment.`,
       );
       setShowServiceForm(false);
       setServicePreviews([]);
@@ -219,7 +228,7 @@ export default function OwnerPage() {
         return;
       }
 
-      const phone = window.prompt("Enter M-Pesa phone number for the KSh 50 posting fee:");
+      const phone = window.prompt(`Enter M-Pesa phone number for the KSh ${postingFee} posting fee:`);
       if (!phone) throw new Error("M-Pesa phone number is required.");
 
       const response = await fetch("/api/mpesa/posting/initiate", {
@@ -245,7 +254,7 @@ export default function OwnerPage() {
       const payment = await response.json();
       if (!response.ok) throw new Error(payment.error || "Posting fee payment could not be started.");
 
-      setMessage("Check M-Pesa and approve the KSh 50 posting fee. The property will be submitted after payment.");
+      setMessage(`Check M-Pesa and approve the KSh ${postingFee} posting fee. The property will be submitted after payment.`);
       setPreviews([]);
       setShowForm(false);
       setForm({ title: "", description: "", address: "", county: "", rent: "", beds: "1", baths: "1" });
@@ -283,7 +292,7 @@ export default function OwnerPage() {
               </label>
               {previews.length > 0 && <div className="sm:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-4">{previews.map((preview) => preview.kind === "image" ? <img key={preview.url} src={preview.url} alt={preview.name} className="h-28 w-full rounded-xl object-cover" /> : <video key={preview.url} src={preview.url} controls preload="metadata" className="h-28 w-full rounded-xl object-cover" />)}</div>}
             </div>
-            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Processing..." : isAdmin ? "Submit property without payment" : "Pay KSh 50 & submit property"}</button>
+            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Processing..." : isAdmin ? "Submit property without payment" : `Pay KSh ${postingFee} & submit property`}</button>
           </form>
         </div>
       )}
@@ -304,7 +313,7 @@ export default function OwnerPage() {
               </label>
               {servicePreviews.length > 0 && <div className="sm:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-4">{servicePreviews.map((preview) => preview.kind === "image" ? <img key={preview.url} src={preview.url} alt={preview.name} className="h-28 w-full rounded-xl object-cover" /> : <video key={preview.url} src={preview.url} controls preload="metadata" className="h-28 w-full rounded-xl object-cover" />)}</div>}
             </div>
-            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Submitting..." : isAdmin ? "Submit service without payment" : "Submit service for review"}</button>
+            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Submitting..." : isAdmin ? "Submit service without payment" : `Pay KSh ${postingFee} & submit service`}</button>
           </form>
         </div>
       )}

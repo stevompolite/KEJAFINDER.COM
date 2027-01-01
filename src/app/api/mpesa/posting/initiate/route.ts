@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { formatPhone, formatTimestamp, getMpesaAccessToken } from "@/lib/mpesa";
+import { getPostingFeePaidCount } from "@/lib/posting-fee";
 
 export async function POST(request: Request) {
   const supabase = await createServerClient();
@@ -26,6 +27,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const { count, error: countError } = await supabase
+      .from("mpesa_requests")
+      .select("*", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .eq("status", "PAID");
+    if (countError) throw countError;
+    const amount = getPostingFeePaidCount(count ?? 0);
+
     const { accessToken, baseUrl } = await getMpesaAccessToken();
     const shortcode = process.env.MPESA_SHORTCODE;
     const passkey = process.env.MPESA_PASSKEY;
@@ -44,7 +53,7 @@ export async function POST(request: Request) {
         Password: password,
         Timestamp: timestamp,
         TransactionType: "CustomerPayBillOnline",
-        Amount: 50,
+        Amount: amount,
         PartyA: phone,
         PartyB: shortcode,
         PhoneNumber: phone,
@@ -65,8 +74,8 @@ export async function POST(request: Request) {
       user_id: user.id,
       property_id: "POSTING",
       phone,
-      amount: 50,
-      platform_amount: 50,
+      amount,
+      platform_amount: amount,
       owner_amount_due: 0,
       merchant_request_id: daraja.MerchantRequestID,
       checkout_request_id: daraja.CheckoutRequestID,
@@ -78,7 +87,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       checkoutRequestId: daraja.CheckoutRequestID,
       customerMessage: daraja.CustomerMessage,
-      amount: 50,
+      amount,
     });
   } catch (error) {
     console.error("Posting fee initiation error", error);
