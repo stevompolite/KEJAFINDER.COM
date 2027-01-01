@@ -1,4 +1,4 @@
-# Smart Keja Rental Platform
+# Smart Rent Rental Platform
 
 A Next.js and Supabase rental marketplace for public property search, clients, owners, managers and administrators.
 
@@ -14,11 +14,12 @@ A Next.js and Supabase rental marketplace for public property search, clients, o
 
 ## M-Pesa posting fees
 
-Owners pay to publish listings:
+Owners pay to publish listings using a progressive fee:
 
-- House post: KSh 50
-- Cleaning service post: KSh 150
-- Moving service post: KSh 250
+- First post: KSh 50
+- Second post: KSh 150
+- Third post: KSh 250
+- Each additional post increases by KSh 100
 
 Clients do not pay to create a booking. Daraja STK Push starts a server-side request, the callback verifies the M-Pesa receipt and exact amount, and the callback creates the pending listing or service record only after successful payment.
 

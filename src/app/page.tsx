@@ -34,7 +34,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
             <span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>
-            Smart Keja
+            Smart Rent
           </Link>
           <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
             <Link href="/">Homes</Link><Link href="/services">Services</Link><Link href="/dashboard">My bookings</Link><Link href="/owner">Post</Link>

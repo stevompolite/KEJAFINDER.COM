@@ -15,17 +15,17 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kejafinder-com-5c9b.vercel.app"),
   title: {
-    default: "Smart Keja — Find a rental in Kenya",
-    template: "%s | Smart Keja",
+    default: "Smart Rent — Find a rental in Kenya",
+    template: "%s | Smart Rent",
   },
   description:
-    "Search verified rental homes, apartments and houses for rent in Kenya. Browse properties and moving or cleaning services on Smart Keja.",
+    "Search verified rental homes, apartments and houses for rent in Kenya. Browse properties and moving or cleaning services on Smart Rent.",
   keywords: [
     "houses for rent in Kenya",
     "apartments for rent Nairobi",
     "rental homes Kenya",
     "property for rent",
-    "Smart Keja",
+    "Smart Rent",
   ],
   alternates: {
     canonical: "/",
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_KE",
     url: "/",
-    siteName: "Smart Keja",
-    title: "Smart Keja — Find a rental in Kenya",
+    siteName: "Smart Rent",
+    title: "Smart Rent — Find a rental in Kenya",
     description:
       "Discover verified rental homes and apartments across Kenya.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smart Keja — Find a rental in Kenya",
+    title: "Smart Rent — Find a rental in Kenya",
     description:
       "Discover verified rental homes and apartments across Kenya.",
   },

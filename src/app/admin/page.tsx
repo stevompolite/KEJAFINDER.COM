@@ -41,7 +41,7 @@ export default async function AdminPage() {
     <main className="min-h-screen bg-[#f4f6f3] text-[#17231d]">
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>Smart Keja Admin</Link>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>Smart Rent Admin</Link>
           <div className="flex items-center gap-2">
             <Link href="/owner" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Building2 size={14} /> Post without payment</Link>
             <Link href="/dashboard" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Users size={14} /> Client view</Link>

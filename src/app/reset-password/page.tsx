@@ -38,7 +38,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="grid min-h-screen place-items-center bg-[#f7f8f5] px-6">
       <form onSubmit={updatePassword} className="w-full max-w-md rounded-3xl border border-[#dfe5de] bg-white p-8 shadow-[0_12px_35px_rgba(28,73,48,0.08)]">
-        <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Keja</Link>
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#1d5638] text-white">S</span>Smart Rent</Link>
         <h1 className="mt-8 text-3xl font-semibold">Reset password</h1>
         <p className="mt-2 text-sm text-[#718078]">Enter and save a new password for your account.</p>
         <label className="mt-6 block text-sm font-semibold">New password
