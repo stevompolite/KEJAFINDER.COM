@@ -100,7 +100,10 @@ export default function ServicesPage() {
                 <h2 className="mt-4 text-2xl font-semibold">{service.name}</h2>
                 <p className="mt-2 flex items-center gap-1 text-sm text-[#718078]"><MapPin size={15} /> {service.area}</p>
                 <p className="mt-4 leading-7 text-[#59685f]">{service.description}</p>
-                <button className="mt-5 rounded-xl bg-[#1d5638] px-5 py-3 font-semibold text-white">Request {service.category.toLowerCase()} service</button>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a href="tel:+254714051790" className="rounded-xl bg-[#1d5638] px-5 py-3 font-semibold text-white">Call for more information</a>
+                  <a href="https://wa.me/254714051790" target="_blank" rel="noreferrer" className="rounded-xl border border-[#1d5638] px-5 py-3 font-semibold text-[#1d5638]">WhatsApp</a>
+                </div>
               </div>
             </article>
           ))}

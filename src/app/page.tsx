@@ -95,12 +95,16 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-[#dfe5de] bg-white p-10 text-center"><h3 className="font-semibold">No homes match these filters</h3><button type="button" onClick={() => { setLocation(""); setType("All"); setMaxRent("200000"); setBeds("0"); setBaths("0"); }} className="mt-4 rounded-xl bg-[#1d5638] px-5 py-2.5 text-sm font-semibold text-white">Clear filters</button></div>
+          <div className="rounded-2xl border border-[#dfe5de] bg-white p-10 text-center"><h3 className="font-semibold">No homes match these filters</h3><button type="button" onClick={() => { setLocation(""); setCounty("All counties"); setType("All"); setMaxRent("200000"); setBeds("0"); setBaths("0"); }} className="mt-4 rounded-xl bg-[#1d5638] px-5 py-2.5 text-sm font-semibold text-white">Clear filters</button></div>
         )}
       </section>
       <footer className="border-t border-[#dde4dc] bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
-          Published by Stephen Kiambuthi Chege
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm font-medium text-[#718078] sm:flex-row">
+          <span>Published by Stephen Kiambuthi Chege</span>
+          <div className="flex items-center gap-4">
+            <a href="tel:+254714051790" className="font-semibold text-[#1d5638]">Call 0714 051 790</a>
+            <a href="https://wa.me/254714051790" target="_blank" rel="noreferrer" className="font-semibold text-[#1d5638]">WhatsApp</a>
+          </div>
         </div>
       </footer>
     </main>

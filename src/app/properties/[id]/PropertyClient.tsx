@@ -70,6 +70,10 @@ export default function PropertyClient({ id }: { id: string }) {
           <div className="my-6 border-t border-[#edf0ec]" />
           <p className="text-sm text-[#718078]">Contact the property manager or sign in to send a booking request.</p>
           <button type="button" onClick={() => setMessage("Sign in to send a booking request. No payment is required from clients.")} className="mt-4 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 text-center font-semibold text-white">Request to book</button>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <a href="tel:+254714051790" className="rounded-xl border border-[#1d5638] px-3 py-3 text-center text-sm font-semibold text-[#1d5638]">Call 0714 051 790</a>
+            <a href="https://wa.me/254714051790" target="_blank" rel="noreferrer" className="rounded-xl border border-[#1d5638] px-3 py-3 text-center text-sm font-semibold text-[#1d5638]">WhatsApp</a>
+          </div>
           {message && <p className="mt-3 rounded-xl bg-[#eef4ef] p-3 text-sm text-[#31533e]" role="status">{message}</p>}
         </aside>
       </div>
