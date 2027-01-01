@@ -96,7 +96,7 @@ export default function AdminProfilePage() {
   return (
     <main className="min-h-screen bg-[#f4f6f3] px-6 py-10 text-[#17231d]">
       <div className="mx-auto max-w-3xl">
-        <Link href="/admin" className="flex items-center gap-2 text-sm font-semibold text-[#1d5638]"><ArrowLeft size={16} /> Back to admin dashboard</Link>
+        <Link href="/admin" className="flex items-center gap-2 text-sm font-semibold text-[#1d5638]"><ArrowLeft size={16} /> Back to owner dashboard</Link>
         <section className="mt-5 rounded-3xl border border-[#dde4dc] bg-white p-6 md:p-8">
           <h1 className="text-3xl font-semibold">Admin profile</h1>
           {loading ? (

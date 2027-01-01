@@ -14,6 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { connection } from "next/server";
+import { headers } from "next/headers";
 import PropertyStatusControl from "./PropertyStatusControl";
 
 export const instant = false;
@@ -21,6 +22,9 @@ export const instant = false;
 export default async function AdminPage() {
   await connection();
   const { supabase, user } = await requireRole(["admin"]);
+  const headersList = await headers();
+  const hostname = headersList.get("host")?.split(":")[0].toLowerCase() ?? "";
+  const isOwnerSubdomain = hostname.startsWith("owner.") || hostname === "owner.localhost";
 
   const [
     { count: properties },
@@ -57,7 +61,7 @@ export default async function AdminPage() {
     <main className="min-h-screen bg-[#f4f6f3] text-[#17231d]">
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>Smart Rent Admin</Link>
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>{isOwnerSubdomain ? "Smart Rent Owner" : "Smart Rent Admin"}</Link>
           <div className="flex items-center gap-2">
             <Link href="/owner" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Building2 size={14} /> Post without payment</Link>
             <Link href="/dashboard" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Users size={14} /> Client view</Link>

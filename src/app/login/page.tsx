@@ -45,7 +45,8 @@ export default function LoginPage() {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        router.push("/dashboard");
+        const hostname = window.location.hostname.toLowerCase();
+        router.push(hostname.startsWith("owner.") || hostname === "owner.localhost" ? "/admin" : "/dashboard");
         router.refresh();
       }
     } catch (error) {
