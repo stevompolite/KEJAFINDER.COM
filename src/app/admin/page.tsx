@@ -69,7 +69,7 @@ export default async function AdminPage() {
               {profile?.avatar_url ? (
                 <img src={profile.avatar_url} alt="Admin profile" className="size-8 rounded-full object-cover" />
               ) : (
-                <span className="grid size-8 place-items-center rounded-full bg-[#edf4ed] text-[#1d5638]"><Camera size={15} /></span>
+                <img src="/admin-profile.png" alt="Admin profile" className="size-8 rounded-full object-cover" />
               )}
               Profile
             </Link>

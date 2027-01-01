@@ -11,7 +11,7 @@ export default function AdminProfilePage() {
   const [message, setMessage] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState("/admin-profile.png");
 
   useEffect(() => {
     async function loadProfile() {
@@ -34,7 +34,7 @@ export default function AdminProfilePage() {
       }
       setFullName(profile.full_name ?? "");
       setPhone(profile.phone ?? "");
-      setAvatarUrl(profile.avatar_url ?? "");
+      setAvatarUrl(profile.avatar_url || "/admin-profile.png");
       setLoading(false);
     }
     loadProfile();
