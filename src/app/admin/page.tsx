@@ -14,6 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { connection } from "next/server";
+import PropertyStatusControl from "./PropertyStatusControl";
 
 export const instant = false;
 
@@ -123,17 +124,13 @@ export default async function AdminPage() {
               <h2 className="font-semibold">Recent projects</h2>
               <Link href="/owner" className="text-sm font-semibold text-[#1d5638]">Add project</Link>
             </div>
-            <div className="divide-y divide-[#edf0ec] p-5">
-              {propertyList?.length ? propertyList.map((item) => (
-                <Link key={item.id} href={`/properties/${item.id}`} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold">{item.title}</p>
-                    <p className="mt-1 truncate text-sm text-[#718078]">{item.address}, {item.county}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-[#edf4ed] px-3 py-1 text-xs font-bold capitalize text-[#1d5638]">{item.status}</span>
-                </Link>
-              )) : <p className="text-sm text-[#718078]">No projects have been posted yet.</p>}
-            </div>
+            <PropertyStatusControl properties={(propertyList ?? []).map((item) => ({
+              id: item.id,
+              title: item.title,
+              address: item.address,
+              county: item.county,
+              status: item.status,
+            }))} />
           </section>
 
           <section className="rounded-2xl border border-[#dde4dc] bg-white">

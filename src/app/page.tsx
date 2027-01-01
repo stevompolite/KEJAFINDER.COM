@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Bath, BedDouble, CheckCircle2, Heart, MapPin, Search, ShieldCheck, Sparkles, SlidersHorizontal, Truck } from "lucide-react";
+import { Bath, BedDouble, BookmarkCheck, CheckCircle2, Heart, MapPin, Search, ShieldCheck, Sparkles, SlidersHorizontal, Truck } from "lucide-react";
 
 const listings = [
-  { id: "1", title: "The Grove Apartments", area: "Westlands, Nairobi", beds: 2, baths: 2, rent: 65000, type: "Apartment", image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85" },
-  { id: "2", title: "Karen Garden Villa", area: "Karen, Nairobi", beds: 4, baths: 3, rent: 180000, type: "Villa", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" },
-  { id: "3", title: "Palm Court", area: "Kilimani, Nairobi", beds: 1, baths: 1, rent: 42000, type: "Apartment", image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85" },
-  { id: "4", title: "Riverside Duplex", area: "Riverside, Nairobi", beds: 3, baths: 3, rent: 95000, type: "Duplex", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" },
+  { id: "1", title: "The Grove Apartments", area: "Westlands, Nairobi", beds: 2, baths: 2, rent: 65000, type: "Apartment", status: "available", image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85" },
+  { id: "2", title: "Karen Garden Villa", area: "Karen, Nairobi", beds: 4, baths: 3, rent: 180000, type: "Villa", status: "reserved", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" },
+  { id: "3", title: "Palm Court", area: "Kilimani, Nairobi", beds: 1, baths: 1, rent: 42000, type: "Apartment", status: "available", image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85" },
+  { id: "4", title: "Riverside Duplex", area: "Riverside, Nairobi", beds: 3, baths: 3, rent: 95000, type: "Duplex", status: "picked", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" },
 ];
 
 const counties = [
@@ -95,6 +95,9 @@ export default function Home() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={listing.image} alt={listing.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-bold"><ShieldCheck size={12} className="text-[#1d5638]" /> Verified</span>
+                  {listing.status !== "available" && (
+                    <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-[#17231d] px-3 py-1.5 text-xs font-bold text-white"><BookmarkCheck size={12} /> {listing.status === "reserved" ? "Reserved" : "Picked"}</span>
+                  )}
                   <button
                     type="button"
                     aria-label={`Save ${listing.title}`}

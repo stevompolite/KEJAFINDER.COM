@@ -5,6 +5,9 @@ create type property_status as enum ('draft', 'pending', 'published', 'unavailab
 create type booking_status as enum ('pending', 'deposit_paid', 'confirmed', 'cancelled', 'completed');
 create type payment_status as enum ('pending', 'received', 'failed', 'refunded');
 
+alter type property_status add value if not exists 'reserved';
+alter type property_status add value if not exists 'picked';
+
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null default '',
