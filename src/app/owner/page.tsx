@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building2, Eye, Plus, Upload, Wallet, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/browser";
@@ -9,6 +9,7 @@ export default function OwnerPage() {
   const [showForm, setShowForm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
   const [previews, setPreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
   const [showServiceForm, setShowServiceForm] = useState(false);
   const [servicePreviews, setServicePreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
@@ -29,6 +30,21 @@ export default function OwnerPage() {
     beds: "1",
     baths: "1",
   });
+
+  useEffect(() => {
+    async function loadRole() {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      setIsAdmin(profile?.role === "admin");
+    }
+    loadRole();
+  }, []);
 
   function updateField(field: keyof typeof form, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
@@ -92,6 +108,24 @@ export default function OwnerPage() {
         if (isVideo) videos.push(publicUrl.publicUrl);
       }
 
+      if (isAdmin) {
+        const response = await fetch("/api/admin/zero-fee-post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: "service",
+            service: { ...serviceForm, id: postingId, images, videos },
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Admin service posting failed.");
+        setMessage("Admin posting completed without a payment fee.");
+        setShowServiceForm(false);
+        setServicePreviews([]);
+        setServiceForm({ name: "", category: "Moving", area: "", phone: "", price: "", description: "" });
+        return;
+      }
+
       const phone = window.prompt(
         `Enter M-Pesa phone number for the KSh ${serviceForm.category === "Cleaning" ? 150 : 250} ${serviceForm.category.toLowerCase()} posting fee:`,
       );
@@ -153,6 +187,36 @@ export default function OwnerPage() {
         const { data: publicUrl } = supabase.storage.from("property-images").getPublicUrl(path);
         if (isImage) imagePaths.push(publicUrl.publicUrl);
         if (isVideo) videoPaths.push(publicUrl.publicUrl);
+      }
+
+      if (isAdmin) {
+        const response = await fetch("/api/admin/zero-fee-post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: "property",
+            property: {
+              id: propertyId,
+              title: form.title,
+              description: form.description,
+              address: form.address,
+              county: form.county,
+              monthly_rent: Number(form.rent),
+              deposit: 0,
+              beds: Number(form.beds),
+              baths: Number(form.baths),
+              images: imagePaths,
+              videos: videoPaths,
+            },
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Admin property posting failed.");
+        setMessage("Admin posting completed without a payment fee.");
+        setPreviews([]);
+        setShowForm(false);
+        setForm({ title: "", description: "", address: "", county: "", rent: "", beds: "1", baths: "1" });
+        return;
       }
 
       const phone = window.prompt("Enter M-Pesa phone number for the KSh 50 posting fee:");
@@ -219,7 +283,7 @@ export default function OwnerPage() {
               </label>
               {previews.length > 0 && <div className="sm:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-4">{previews.map((preview) => preview.kind === "image" ? <img key={preview.url} src={preview.url} alt={preview.name} className="h-28 w-full rounded-xl object-cover" /> : <video key={preview.url} src={preview.url} controls preload="metadata" className="h-28 w-full rounded-xl object-cover" />)}</div>}
             </div>
-            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Processing..." : "Pay KSh 50 & submit property"}</button>
+            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Processing..." : isAdmin ? "Submit property without payment" : "Pay KSh 50 & submit property"}</button>
           </form>
         </div>
       )}
@@ -240,7 +304,7 @@ export default function OwnerPage() {
               </label>
               {servicePreviews.length > 0 && <div className="sm:col-span-2 grid grid-cols-2 gap-3 sm:grid-cols-4">{servicePreviews.map((preview) => preview.kind === "image" ? <img key={preview.url} src={preview.url} alt={preview.name} className="h-28 w-full rounded-xl object-cover" /> : <video key={preview.url} src={preview.url} controls preload="metadata" className="h-28 w-full rounded-xl object-cover" />)}</div>}
             </div>
-            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Submitting..." : "Submit service for review"}</button>
+            <button disabled={loading} type="submit" className="mt-6 w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Submitting..." : isAdmin ? "Submit service without payment" : "Submit service for review"}</button>
           </form>
         </div>
       )}

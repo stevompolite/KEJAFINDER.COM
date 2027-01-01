@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
-import { Building2, ShieldCheck, Users, Wallet } from "lucide-react";
+import {
+  Activity,
+  Building2,
+  ClipboardCheck,
+  CreditCard,
+  ShieldCheck,
+  Users,
+  Wrench,
+  Wallet,
+} from "lucide-react";
 import { connection } from "next/server";
 
 export const instant = false;
@@ -9,11 +18,22 @@ export default async function AdminPage() {
   await connection();
   const { supabase } = await requireRole(["admin"]);
 
-  const [{ count: properties }, { count: bookings }, { count: users }, { data: audit }] =
+  const [
+    { count: properties },
+    { count: bookings },
+    { count: users },
+    { count: pendingProperties },
+    { count: services },
+    { count: payments },
+    { data: audit },
+  ] =
     await Promise.all([
       supabase.from("properties").select("*", { count: "exact", head: true }),
       supabase.from("bookings").select("*", { count: "exact", head: true }),
       supabase.from("profiles").select("*", { count: "exact", head: true }),
+      supabase.from("properties").select("*", { count: "exact", head: true }).eq("status", "pending"),
+      supabase.from("service_companies").select("*", { count: "exact", head: true }),
+      supabase.from("mpesa_requests").select("*", { count: "exact", head: true }),
       supabase.from("admin_audit").select("*").order("created_at", { ascending: false }).limit(8),
     ]);
 
@@ -22,7 +42,11 @@ export default async function AdminPage() {
       <header className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold"><span className="grid size-9 place-items-center rounded-full bg-[#17231d] text-white">S</span>Smart Keja Admin</Link>
-          <span className="flex items-center gap-2 rounded-full bg-[#edf4ed] px-3 py-1.5 text-xs font-bold text-[#1d5638]"><ShieldCheck size={14} /> Protected session</span>
+          <div className="flex items-center gap-2">
+            <Link href="/owner" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Building2 size={14} /> Post without payment</Link>
+            <Link href="/dashboard" className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold"><Users size={14} /> Client view</Link>
+            <span className="flex items-center gap-2 rounded-full bg-[#edf4ed] px-3 py-1.5 text-xs font-bold text-[#1d5638]"><ShieldCheck size={14} /> Protected session</span>
+          </div>
         </div>
       </header>
 
@@ -36,6 +60,10 @@ export default async function AdminPage() {
             { label: "Properties", value: properties ?? 0, icon: Building2 },
             { label: "Bookings", value: bookings ?? 0, icon: ShieldCheck },
             { label: "Risk alerts", value: 0, icon: Wallet },
+            { label: "Pending properties", value: pendingProperties ?? 0, icon: ClipboardCheck },
+            { label: "Services", value: services ?? 0, icon: Wrench },
+            { label: "M-Pesa requests", value: payments ?? 0, icon: CreditCard },
+            { label: "System status", value: "Live", icon: Activity },
           ].map(({ label, value, icon: Icon }) => (
             <div key={label} className="rounded-2xl border border-[#dde4dc] bg-white p-5">
               <Icon className="text-[#1d5638]" />
@@ -53,6 +81,7 @@ export default async function AdminPage() {
               <div className="flex justify-between"><span>Row-level security</span><strong className="text-[#1d5638]">Enabled</strong></div>
               <div className="flex justify-between"><span>Admin actions audited</span><strong className="text-[#1d5638]">Enabled</strong></div>
               <div className="flex justify-between"><span>Payment writes</span><strong className="text-[#1d5638]">Server-only</strong></div>
+              <div className="flex justify-between"><span>Admin zero-fee posting</span><strong className="text-[#1d5638]">Enabled</strong></div>
             </div>
           </section>
 
