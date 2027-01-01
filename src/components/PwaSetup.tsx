@@ -12,9 +12,26 @@ export default function PwaSetup() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch((error) => {
-        console.error("Smart Rent service worker registration failed", error);
-      });
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((registration) => {
+          const checkForUpdates = () => registration.update().catch(() => undefined);
+          checkForUpdates();
+          window.setInterval(checkForUpdates, 60 * 1000);
+
+          registration.onupdatefound = () => {
+            const worker = registration.installing;
+            if (!worker) return;
+            worker.addEventListener("statechange", () => {
+              if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                window.location.reload();
+              }
+            });
+          };
+        })
+        .catch((error) => {
+          console.error("Smart Rent service worker registration failed", error);
+        });
     }
 
     const handleInstallPrompt = (event: Event) => {
