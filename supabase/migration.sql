@@ -83,6 +83,49 @@ alter table public.mpesa_requests enable row level security;
 create policy mpesa_requests_user_read on public.mpesa_requests
   for select using (user_id = auth.uid());
 
+create table if not exists public.property_comments (
+  id uuid primary key default gen_random_uuid(),
+  property_id text not null,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  rating integer not null check (rating >= 1 and rating <= 5),
+  comment text not null check (char_length(trim(comment)) between 2 and 1000),
+  created_at timestamptz not null default now()
+);
+
+alter table public.property_comments enable row level security;
+
+drop policy if exists property_comments_public_read on public.property_comments;
+create policy property_comments_public_read on public.property_comments
+  for select using (true);
+
+drop policy if exists property_comments_insert on public.property_comments;
+create policy property_comments_insert on public.property_comments
+  for insert to authenticated
+  with check (user_id = auth.uid());
+
+drop policy if exists property_comments_delete_own on public.property_comments;
+create policy property_comments_delete_own on public.property_comments
+  for delete to authenticated
+  using (user_id = auth.uid());
+
+create table if not exists public.property_views (
+  id uuid primary key default gen_random_uuid(),
+  property_id text not null,
+  user_id uuid references public.profiles(id) on delete set null,
+  viewed_at timestamptz not null default now()
+);
+
+alter table public.property_views enable row level security;
+
+drop policy if exists property_views_public_count on public.property_views;
+create policy property_views_public_count on public.property_views
+  for select using (true);
+
+drop policy if exists property_views_insert on public.property_views;
+create policy property_views_insert on public.property_views
+  for insert to anon, authenticated
+  with check (true);
+
 
 create table public.admin_audit (
   id uuid primary key default gen_random_uuid(),
