@@ -9,9 +9,12 @@ create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null default '',
   phone text not null default '',
+  avatar_url text not null default '',
   role app_role not null default 'client',
   created_at timestamptz not null default now()
 );
+
+alter table public.profiles add column if not exists avatar_url text not null default '';
 
 create table public.properties (
   id uuid primary key default gen_random_uuid(),
