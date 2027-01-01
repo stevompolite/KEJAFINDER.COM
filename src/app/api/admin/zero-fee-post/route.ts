@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -30,14 +29,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceRoleKey) {
-    return NextResponse.json({ error: "Server admin configuration is incomplete." }, { status: 500 });
-  }
-
-  const admin = createAdminClient(url, serviceRoleKey);
-
   if (body.kind === "property") {
     const property = body.property;
     if (
@@ -50,7 +41,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Complete all required property details." }, { status: 400 });
     }
 
-    const { error } = await admin.from("properties").insert({
+    const { error } = await supabase.from("properties").insert({
       id: property.id,
       owner_id: user.id,
       title: property.title,
@@ -86,7 +77,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Complete all required service details." }, { status: 400 });
     }
 
-    const { error } = await admin.from("service_companies").insert({
+    const { error } = await supabase.from("service_companies").insert({
       owner_id: user.id,
       name: service.name,
       category: service.category,
