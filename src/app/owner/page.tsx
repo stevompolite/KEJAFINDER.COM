@@ -15,6 +15,11 @@ export default function OwnerPage() {
   const [message, setMessage] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
   const [postingFee, setPostingFee] = useState(50);
+  const [propertyCount, setPropertyCount] = useState(0);
+  const [serviceCount, setServiceCount] = useState(0);
+  const [propertyViews, setPropertyViews] = useState(0);
+  const [ownerProperties, setOwnerProperties] = useState<Array<{ id: string; title: string; status: string }>>([]);
+  const [ownerServices, setOwnerServices] = useState<Array<{ id: string; name: string; status: string }>>([]);
   const [previews, setPreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
   const [showServiceForm, setShowServiceForm] = useState(false);
   const [servicePreviews, setServicePreviews] = useState<Array<{ url: string; kind: "image" | "video"; name: string }>>([]);
@@ -47,6 +52,31 @@ export default function OwnerPage() {
         .eq("id", user.id)
         .maybeSingle();
       setIsAdmin(profile?.role === "admin");
+      const [propertiesResult, servicesResult] = await Promise.all([
+        supabase
+          .from("properties")
+          .select("id,title,status")
+          .eq("owner_id", user.id)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("service_companies")
+          .select("id,name,status")
+          .eq("owner_id", user.id)
+          .order("created_at", { ascending: false }),
+      ]);
+      const properties = propertiesResult.data ?? [];
+      const services = servicesResult.data ?? [];
+      setPropertyCount(properties.length);
+      setServiceCount(services.length);
+      setOwnerProperties(properties);
+      setOwnerServices(services);
+      if (properties.length) {
+        const { count } = await supabase
+          .from("property_views")
+          .select("*", { count: "exact", head: true })
+          .in("property_id", properties.map((item) => item.id));
+        setPropertyViews(count ?? 0);
+      }
       if (profile?.role !== "admin") {
         const { count } = await supabase
           .from("mpesa_requests")
@@ -275,8 +305,11 @@ export default function OwnerPage() {
       <div className="mx-auto max-w-7xl px-6 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm text-[#718078]">Owner dashboard</p><h1 className="mt-1 text-4xl font-semibold">My properties & services</h1></div><div className="flex gap-3"><button onClick={() => setShowServiceForm(true)} className="flex items-center gap-2 rounded-xl border border-[#ccd6cf] bg-white px-5 py-3 font-semibold"><Plus size={18} /> Add service</button><button onClick={() => setShowForm(true)} className="flex items-center gap-2 rounded-xl bg-[#1d5638] px-5 py-3 font-semibold text-white"><Plus size={18} /> Add property</button></div></div>
         {message && <p className="mt-5 rounded-xl border border-[#dfe5de] bg-white p-4 text-sm" role="status">{message}</p>}
-        <div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Building2 className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">Properties</p><p className="mt-1 text-3xl font-bold">3</p></div><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Eye className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">This month views</p><p className="mt-1 text-3xl font-bold">284</p></div><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Wallet className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">Collected</p><p className="mt-1 text-3xl font-bold">KSh 230,500</p></div></div>
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#dde4dc] bg-white"><div className="border-b px-5 py-4 font-semibold">Listed homes</div>{["The Grove Apartments","Karen Garden Villa","Palm Court"].map((name, index) => <div key={name} className="flex items-center justify-between border-b px-5 py-4 last:border-0"><div><p className="font-semibold">{name}</p><p className="mt-1 text-sm text-[#718078]">{index === 0 ? "Published" : "Pending review"}</p></div><button className="rounded-lg border px-4 py-2 text-sm font-semibold">Manage</button></div>)}</div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3"><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Building2 className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">Properties</p><p className="mt-1 text-3xl font-bold">{propertyCount}</p></div><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Eye className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">Property views</p><p className="mt-1 text-3xl font-bold">{propertyViews}</p></div><div className="rounded-2xl border border-[#dde4dc] bg-white p-5"><Wallet className="text-[#1d5638]" /><p className="mt-8 text-sm text-[#718078]">Services</p><p className="mt-1 text-3xl font-bold">{serviceCount}</p></div></div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl border border-[#dde4dc] bg-white"><div className="border-b px-5 py-4 font-semibold">All listed homes</div>{ownerProperties.length ? ownerProperties.map((item) => <div key={item.id} className="flex items-center justify-between border-b px-5 py-4 last:border-0"><div><p className="font-semibold">{item.title}</p><p className="mt-1 text-sm capitalize text-[#718078]">{item.status}</p></div><Link href={`/properties/${item.id}`} className="rounded-lg border px-4 py-2 text-sm font-semibold">View</Link></div>) : <p className="p-5 text-sm text-[#718078]">No properties posted yet.</p>}</div>
+          <div className="overflow-hidden rounded-2xl border border-[#dde4dc] bg-white"><div className="border-b px-5 py-4 font-semibold">All listed services</div>{ownerServices.length ? ownerServices.map((item) => <div key={item.id} className="flex items-center justify-between border-b px-5 py-4 last:border-0"><div><p className="font-semibold">{item.name}</p><p className="mt-1 text-sm capitalize text-[#718078]">{item.status}</p></div><Link href="/services" className="rounded-lg border px-4 py-2 text-sm font-semibold">View</Link></div>) : <p className="p-5 text-sm text-[#718078]">No services posted yet.</p>}</div>
+        </div>
       </div>
 
       {showForm && (
@@ -321,6 +354,11 @@ export default function OwnerPage() {
           </form>
         </div>
       )}
+      <footer className="border-t border-[#dde4dc] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
+          Copyright © 2027 Stephen Kiambuthi Chege. All rights reserved.
+        </div>
+      </footer>
     </main>
   );
 }

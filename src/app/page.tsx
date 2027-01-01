@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Bath, BedDouble, BookmarkCheck, CheckCircle2, Heart, MapPin, Search, ShieldCheck, Sparkles, SlidersHorizontal, Truck } from "lucide-react";
+import { createClient } from "@/lib/supabase/browser";
 
 const listings = [
   { id: "1", title: "The Grove Apartments", area: "Westlands, Nairobi", beds: 2, baths: 2, rent: 65000, type: "Apartment", status: "available", image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85" },
@@ -25,8 +26,39 @@ export default function Home() {
   const [county, setCounty] = useState("All counties");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
+  const [postedListings, setPostedListings] = useState<typeof listings>([]);
 
-  const filteredListings = useMemo(() => listings.filter((listing) => {
+  useEffect(() => {
+    async function loadPostedListings() {
+      const supabase = createClient();
+      const { data } = await supabase
+        .from("properties")
+        .select("id,title,address,county,monthly_rent,beds,baths,images,status")
+        .in("status", ["published", "reserved", "picked"])
+        .order("created_at", { ascending: false });
+      if (data) {
+        setPostedListings(data.map((item) => ({
+          id: item.id,
+          title: item.title,
+          area: `${item.address}, ${item.county}`,
+          beds: item.beds,
+          baths: item.baths,
+          rent: Number(item.monthly_rent),
+          type: "Apartment",
+          status: item.status,
+          image: item.images?.[0] ?? "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85",
+        })));
+      }
+    }
+    loadPostedListings();
+  }, []);
+
+  const allListings = useMemo(() => {
+    const liveIds = new Set(postedListings.map((item) => item.id));
+    return [...postedListings, ...listings.filter((item) => !liveIds.has(item.id))];
+  }, [postedListings]);
+
+  const filteredListings = useMemo(() => allListings.filter((listing) => {
     const matchesLocation = `${listing.title} ${listing.area}`.toLowerCase().includes(location.trim().toLowerCase());
     const matchesType = type === "All" || listing.type === type;
     const matchesRent = listing.rent <= Number(maxRent);
@@ -34,7 +66,7 @@ export default function Home() {
     const matchesBeds = listing.beds >= Number(beds);
     const matchesBaths = listing.baths >= Number(baths);
     return matchesLocation && matchesType && matchesRent && matchesCounty && matchesBeds && matchesBaths;
-  }), [location, type, maxRent, county, beds, baths]);
+  }), [allListings, location, type, maxRent, county, beds, baths]);
 
   const countyHubs = [
     { county: "Nairobi", note: "Apartments, villas & duplexes", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" },
@@ -62,7 +94,7 @@ export default function Home() {
 
       <section className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto max-w-7xl px-6 pb-10 pt-14">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#8a9a90]">Kenya-wide rentals — all 47 counties</p>
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#8a9a90]">Open to everyone — Kenya-wide rentals across all 47 counties</p>
           <div className="max-w-4xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d6e3d8] bg-[#f7faf7] px-4 py-2 text-sm font-semibold text-[#31533e]"><Sparkles size={15} /> Smart Match: find a home and plan the move</div>
             <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">More than a rental search.<br /><span className="text-[#1d5638]">A complete move.</span></h1>
@@ -176,7 +208,7 @@ export default function Home() {
       </section>
       <footer className="border-t border-[#dde4dc] bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm font-medium text-[#718078] sm:flex-row">
-          <span>Published by Stephen Kiambuthi Chege</span>
+          <span>Copyright © 2027 Stephen Kiambuthi Chege. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <a href="tel:+254714051790" className="font-semibold text-[#1d5638]">Call 0714 051 790</a>
             <a href="https://wa.me/254714051790" target="_blank" rel="noreferrer" className="font-semibold text-[#1d5638]">WhatsApp</a>

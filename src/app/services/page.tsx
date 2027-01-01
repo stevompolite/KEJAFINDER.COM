@@ -73,7 +73,7 @@ export default function ServicesPage() {
         </div>
       </header>
       <section className="mx-auto max-w-7xl px-6 py-12">
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#718078]">Trusted local companies</p>
+        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#718078]">Open to all companies — trusted local services</p>
         <h1 className="mt-2 text-5xl font-semibold tracking-tight">Moving & cleaning</h1>
         <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[#dfe5de] bg-white p-3 md:flex-row">
           <label className="flex flex-1 items-center gap-3 px-3"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full outline-none" placeholder="Search companies or location" /></label>
@@ -109,6 +109,11 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+      <footer className="border-t border-[#dde4dc] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
+          Copyright © 2027 Stephen Kiambuthi Chege. All rights reserved.
+        </div>
+      </footer>
     </main>
   );
 }

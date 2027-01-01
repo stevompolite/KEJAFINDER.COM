@@ -44,9 +44,9 @@ export default async function AdminPage() {
       supabase.from("properties").select("*", { count: "exact", head: true }).eq("status", "pending"),
       supabase.from("service_companies").select("*", { count: "exact", head: true }),
       supabase.from("mpesa_requests").select("*", { count: "exact", head: true }),
-      supabase.from("properties").select("id,title,county,address,status,created_at,images").order("created_at", { ascending: false }).limit(6),
-      supabase.from("service_companies").select("id,name,category,area,status,phone,created_at").order("created_at", { ascending: false }).limit(6),
-      supabase.from("profiles").select("id,full_name,phone,avatar_url,role").order("created_at", { ascending: false }).limit(8),
+      supabase.from("properties").select("id,title,county,address,status,created_at,images").order("created_at", { ascending: false }),
+      supabase.from("service_companies").select("id,name,category,area,status,phone,created_at").order("created_at", { ascending: false }),
+      supabase.from("profiles").select("id,full_name,phone,avatar_url,role").order("created_at", { ascending: false }),
       supabase.from("profiles").select("full_name,phone,avatar_url,role").eq("id", user.id).maybeSingle(),
       supabase.from("property_comments").select("*", { count: "exact", head: true }),
       supabase.from("property_views").select("*", { count: "exact", head: true }),
@@ -199,6 +199,11 @@ export default async function AdminPage() {
           </section>
         </div>
       </div>
+      <footer className="border-t border-[#dde4dc] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
+          Copyright © 2027 Stephen Kiambuthi Chege. All rights reserved.
+        </div>
+      </footer>
     </main>
   );
 }

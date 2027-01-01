@@ -235,6 +235,11 @@ export default function PropertyClient({ id }: { id: string }) {
           </div>
         </div>
       </section>
+      <footer className="border-t border-[#dde4dc] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-6 text-sm font-medium text-[#718078]">
+          Copyright © 2027 Stephen Kiambuthi Chege. All rights reserved.
+        </div>
+      </footer>
     </main>
   );
 }

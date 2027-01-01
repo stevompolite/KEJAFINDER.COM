@@ -115,7 +115,7 @@ export default function LoginPage() {
             <button disabled={loading} type="submit" className="w-full rounded-xl bg-[#1d5638] px-5 py-3.5 font-semibold text-white disabled:opacity-60">{loading ? "Please wait..." : mode === "signin" ? "Sign in" : "Create account"}</button>
           </form>
           {message && <p className="mt-4 rounded-xl bg-white p-3 text-sm text-[#59685f]">{message}</p>}
-          <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="mt-5 w-full text-sm text-[#718078]">{mode === "signin" ? "New to Smart Rent? Create an account" : "Already have an account? Sign in"}</button>
+          <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="mt-5 w-full text-sm text-[#718078]">{mode === "signin" ? "Open to everyone — create a free account" : "Already have an account? Sign in"}</button>
         </div>
       </div>
     </main>
