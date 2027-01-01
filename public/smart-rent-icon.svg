@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1d5638"/>
-  <path d="M256 92 92 226v194h128V300h72v120h128V226L256 92Z" fill="#ffffff"/>
-  <path d="M256 92 92 226h328L256 92Z" fill="#edf4ed"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#163b27"/>
+      <stop offset="1" stop-color="#2f7a4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 58 410 122v116c0 111-61 181-154 216-93-35-154-105-154-216V122L256 58Z" fill="#f7f8f5"/>
+  <path d="M256 92 378 142v91c0 83-43 140-122 174-79-34-122-91-122-174v-91l122-50Z" fill="#1d5638"/>
+  <path d="M256 144 150 231h38v88h54v-62h28v62h54v-88h38l-106-87Z" fill="#fff"/>
+  <path d="M256 144v113h28v62h54v-88h38l-120-87Z" fill="#dfeadd"/>
+  <circle cx="256" cy="337" r="43" fill="#d5a83a"/>
+  <path d="m256 304 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3 10-22Z" fill="#fff"/>
 </svg>
