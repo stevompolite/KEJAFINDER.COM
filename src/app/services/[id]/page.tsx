@@ -1,7 +1,15 @@
 import Link from "next/link";
 
-export default function ServiceDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  void params;
+export function generateStaticParams() {
+  return [{ id: "1" }, { id: "2" }];
+}
+
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  await params;
   return (
     <main className="min-h-screen bg-[#f7f8f5] px-6 py-12">
       <div className="mx-auto max-w-3xl rounded-3xl border border-[#dde4dc] bg-white p-8">

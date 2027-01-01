@@ -13,8 +13,49 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Smart Keja — Find a rental",
-  description: "Verified rental homes for tenants, owners and property managers.",
+  metadataBase: new URL("https://kejafinder-com-5c9b.vercel.app"),
+  title: {
+    default: "Smart Keja — Find a rental in Kenya",
+    template: "%s | Smart Keja",
+  },
+  description:
+    "Search verified rental homes, apartments and houses for rent in Kenya. Browse properties and moving or cleaning services on Smart Keja.",
+  keywords: [
+    "houses for rent in Kenya",
+    "apartments for rent Nairobi",
+    "rental homes Kenya",
+    "property for rent",
+    "Smart Keja",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_KE",
+    url: "/",
+    siteName: "Smart Keja",
+    title: "Smart Keja — Find a rental in Kenya",
+    description:
+      "Discover verified rental homes and apartments across Kenya.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Smart Keja — Find a rental in Kenya",
+    description:
+      "Discover verified rental homes and apartments across Kenya.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
