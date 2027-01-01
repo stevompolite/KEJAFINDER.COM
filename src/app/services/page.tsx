@@ -24,9 +24,14 @@ const services: ServiceListing[] = [
   { id: "2", name: "Sparkle Home Cleaning", category: "Cleaning", area: "Nairobi & Kiambu", price: "From KSh 1,500", phone: "0712 000 222", description: "Move-in, move-out and regular residential cleaning services.", image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85", images: [], videos: [] },
 ];
 
+const counties = [
+  "All counties","Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot",
+];
+
 export default function ServicesPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
+  const [county, setCounty] = useState("All counties");
   const [postedServices, setPostedServices] = useState<ServiceListing[]>([]);
 
   useEffect(() => {
@@ -55,8 +60,9 @@ export default function ServicesPage() {
 
   const filtered = useMemo(() => [...postedServices, ...services].filter((service) =>
     (category === "All" || service.category === category) &&
+    (county === "All counties" || service.area.toLowerCase().includes(county.toLowerCase())) &&
     `${service.name} ${service.area} ${service.description}`.toLowerCase().includes(query.toLowerCase()),
-  ), [postedServices, query, category]);
+  ), [postedServices, query, category, county]);
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#17231d]">
@@ -71,6 +77,7 @@ export default function ServicesPage() {
         <h1 className="mt-2 text-5xl font-semibold tracking-tight">Moving & cleaning</h1>
         <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-[#dfe5de] bg-white p-3 md:flex-row">
           <label className="flex flex-1 items-center gap-3 px-3"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} className="w-full outline-none" placeholder="Search companies or location" /></label>
+          <select value={county} onChange={(event) => setCounty(event.target.value)} className="rounded-xl border border-[#ccd6cf] px-4 py-3">{counties.map((item) => <option key={item}>{item}</option>)}</select>
           <select value={category} onChange={(event) => setCategory(event.target.value)} className="rounded-xl border border-[#ccd6cf] px-4 py-3"><option>All</option><option>Moving</option><option>Cleaning</option></select>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">

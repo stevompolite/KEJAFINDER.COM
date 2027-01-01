@@ -11,22 +11,29 @@ const listings = [
   { id: "4", title: "Riverside Duplex", area: "Riverside, Nairobi", beds: 3, baths: 3, rent: 95000, type: "Duplex", image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" },
 ];
 
+const counties = [
+  "All counties",
+  "Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita-Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot",
+];
+
 export default function Home() {
   const [location, setLocation] = useState("");
   const [type, setType] = useState("All");
   const [maxRent, setMaxRent] = useState("200000");
   const [beds, setBeds] = useState("0");
   const [baths, setBaths] = useState("0");
+  const [county, setCounty] = useState("All counties");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filteredListings = useMemo(() => listings.filter((listing) => {
     const matchesLocation = `${listing.title} ${listing.area}`.toLowerCase().includes(location.trim().toLowerCase());
     const matchesType = type === "All" || listing.type === type;
     const matchesRent = listing.rent <= Number(maxRent);
+    const matchesCounty = county === "All counties" || listing.area.toLowerCase().includes(county.toLowerCase());
     const matchesBeds = listing.beds >= Number(beds);
     const matchesBaths = listing.baths >= Number(baths);
-    return matchesLocation && matchesType && matchesRent && matchesBeds && matchesBaths;
-  }), [location, type, maxRent, beds, baths]);
+    return matchesLocation && matchesType && matchesRent && matchesCounty && matchesBeds && matchesBaths;
+  }), [location, type, maxRent, county, beds, baths]);
 
   return (
     <main className="min-h-screen bg-[#f7f8f5] text-[#17231d]">
@@ -48,15 +55,16 @@ export default function Home() {
 
       <section className="border-b border-[#dde4dc] bg-white">
         <div className="mx-auto max-w-7xl px-6 pb-10 pt-14">
-          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#8a9a90]">Find your next home</p>
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-[#8a9a90]">Kenya-wide rentals — all 47 counties</p>
           <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">A place that feels right.</h1>
           <div className="mt-8 flex max-w-5xl flex-col gap-3 rounded-2xl border border-[#dfe5de] bg-white p-2 shadow-[0_12px_35px_rgba(28,73,48,0.08)] md:flex-row">
-            <label className="flex flex-1 items-center gap-3 rounded-xl px-4 py-3"><MapPin size={20} className="text-[#668072]" /><input value={location} onChange={(event) => setLocation(event.target.value)} className="w-full outline-none" placeholder="Location or property name" /></label>
+            <label className="flex flex-1 items-center gap-3 rounded-xl px-4 py-3"><MapPin size={20} className="text-[#668072]" /><input value={location} onChange={(event) => setLocation(event.target.value)} className="w-full outline-none" placeholder="Location, county or property name" /></label>
             <button type="button" onClick={() => setFiltersOpen((open) => !open)} className="flex items-center justify-center gap-2 rounded-xl border border-[#ccd6cf] px-5 py-3 font-semibold"><SlidersHorizontal size={18} /> Filters</button>
             <button type="button" className="flex items-center justify-center gap-2 rounded-xl bg-[#1d5638] px-6 py-3 font-semibold text-white"><Search size={18} /> Search</button>
           </div>
           {filtersOpen && (
             <div className="mt-3 grid max-w-5xl gap-3 rounded-2xl border border-[#dfe5de] bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+              <label className="text-sm font-semibold">County<select value={county} onChange={(event) => setCounty(event.target.value)} className="mt-2 w-full rounded-lg border border-[#ccd6cf] px-3 py-2.5">{counties.map((item) => <option key={item}>{item}</option>)}</select></label>
               <label className="text-sm font-semibold">Property type<select value={type} onChange={(event) => setType(event.target.value)} className="mt-2 w-full rounded-lg border border-[#ccd6cf] px-3 py-2.5"><option>All</option><option>Apartment</option><option>Villa</option><option>Duplex</option></select></label>
               <label className="text-sm font-semibold">Maximum rent<select value={maxRent} onChange={(event) => setMaxRent(event.target.value)} className="mt-2 w-full rounded-lg border border-[#ccd6cf] px-3 py-2.5"><option value="50000">KSh 50,000</option><option value="100000">KSh 100,000</option><option value="200000">KSh 200,000</option></select></label>
               <label className="text-sm font-semibold">Minimum bedrooms<select value={beds} onChange={(event) => setBeds(event.target.value)} className="mt-2 w-full rounded-lg border border-[#ccd6cf] px-3 py-2.5"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
