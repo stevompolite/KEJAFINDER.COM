@@ -51,12 +51,12 @@ export default function AdminProfilePage() {
       if (file.size > 5 * 1024 * 1024) throw new Error("The photo must be smaller than 5 MB.");
 
       const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-      const path = `profiles/${user.id}.${extension}`;
+      const path = `${user.id}/profiles/${user.id}.${extension}`;
       const { error: uploadError } = await supabase.storage
-        .from("property-images")
+        .from("profile-images")
         .upload(path, file, { cacheControl: "3600", upsert: true, contentType: file.type });
       if (uploadError) throw uploadError;
-      const { data: publicUrl } = supabase.storage.from("property-images").getPublicUrl(path);
+      const { data: publicUrl } = supabase.storage.from("profile-images").getPublicUrl(path);
       const nextAvatarUrl = `${publicUrl.publicUrl}?v=${Date.now()}`;
       const { error: profileError } = await supabase
         .from("profiles")
